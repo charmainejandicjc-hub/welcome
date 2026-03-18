@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Board Games</title>
+  <style>
+    body {
+      background-color: #fce4ec; /* pastel pink background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    .container {
+      position: relative;
+      display: inline-block;
+    }
+    .board-image {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    /* Invisible clickable box over PLAY */
+    .hotspot {
+      position: absolute;
+      top: 65%;   /* adjust vertical placement to match PLAY bubble */
+      left: 72%;  /* adjust horizontal placement */
+      transform: translate(-50%, -50%);
+      width: 120px;   /* size of the bubble area */
+      height: 50px;
+      cursor: pointer;
+      background: transparent; /* invisible */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="sml.png" alt="Board Games" class="board-image" id="mainImage">
+    <!-- Invisible hotspot -->
+    <div class="hotspot" onclick="goToSnakes()"></div>
+  </div>
+
+  <script>
+    function goToSnakes() {
+      // Hide the menu image
+      document.getElementById('mainImage').style.display = 'none';
+      // Navigate to your Snakes & Ladders screen
+      // If you keep the game in a separate file:
+      window.location.href = "snakes.html";
+      // Or if you embed the game in the same file:
+      // document.getElementById('gameSection').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
